@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin | Subúrbio em Alta</title>
+    <link rel="icon" href="assets/logo.png" type="image/png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body class="admin-body">
+    <header class="site-header">
+      <nav class="nav container">
+        <a class="logo" href="index.html">
+          <img src="assets/logo.png" alt="Subúrbio em Alta" />
+          <span class="brand-name">Subúrbio em Alta</span>
+        </a>
+        <span class="admin-label">Área Admin</span>
+      </nav>
+    </header>
+
+    <main class="admin-main container">
+      <section id="loginSection" class="card">
+        <h1>Login</h1>
+        <p>Entre com seu email e senha para gerenciar as datas disponíveis.</p>
+        <form id="loginForm" class="form">
+          <label>
+            Email
+            <input type="email" id="loginEmail" required />
+          </label>
+          <label>
+            Senha
+            <input type="password" id="loginPassword" required />
+          </label>
+          <button class="button" type="submit">Entrar</button>
+          <p class="form-message" id="loginMessage"></p>
+        </form>
+      </section>
+
+      <section id="adminSection" class="card hidden">
+        <div class="admin-header">
+          <div>
+            <h1>Gerenciar agenda</h1>
+            <p>Marque datas disponíveis, bloqueie ou remova.</p>
+          </div>
+          <button class="button button--ghost" id="logoutButton">Sair</button>
+        </div>
+
+        <div class="admin-grid">
+          <form id="statusForm" class="form">
+            <h3>Adicionar ou atualizar</h3>
+            <label>
+              Data
+              <input type="date" id="statusDate" required />
+            </label>
+            <label>
+              Status
+              <select id="statusSelect" required>
+                <option value="available">Disponível</option>
+                <option value="blocked">Bloqueada</option>
+              </select>
+            </label>
+            <button class="button" type="submit">Salvar data</button>
+            <p class="form-message" id="statusMessage"></p>
+          </form>
+
+          <form id="removeForm" class="form">
+            <h3>Remover data</h3>
+            <label>
+              Data
+              <input type="date" id="removeDate" required />
+            </label>
+            <button class="button button--outline" type="submit">Remover</button>
+            <p class="form-message" id="removeMessage"></p>
+          </form>
+        </div>
+
+        <div class="admin-list">
+          <h3>Próximas datas cadastradas</h3>
+          <div id="datesList" class="dates-list"></div>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="js/admin.js"></script>
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>
